@@ -1,0 +1,628 @@
+/* =====================================================================
+   VirLog v1.4 — 16 Tema Estetik (100% CSS Variables Lokal)
+   Meliputi: Yin, Yang, Retro Pixel, Xianxia, Anime, Cyberpunk, Matcha,
+   Wuxia, Arcane, Lo-Fi, Ocean, Matrix, Paper, Synthwave, Brutalist, Nordic
+   ===================================================================== */
+
+:root,
+[data-theme="yin"] {
+  --bg: #0b0f0e;
+  --bg-alt: #0f1513;
+  --surface: #121816;
+  --surface-2: #18211e;
+  --surface-hover: #1f2a26;
+  --border: #263530;
+  --border-strong: #385047;
+  --text: #eef3f1;
+  --text-muted: #93a79f;
+  --text-dim: #667971;
+  --accent: #38b585;
+  --accent-strong: #2ea174;
+  --accent-soft: rgba(56, 181, 133, 0.14);
+  --accent-text: #06140e;
+  --gold: #c9a96e;
+  --gold-soft: rgba(201, 169, 110, 0.15);
+  --expense: #e56b6f;
+  --expense-soft: rgba(229, 107, 111, 0.14);
+  --income: #38b585;
+  --income-soft: rgba(56, 181, 133, 0.14);
+  --neutral: #c9a96e;
+  --neutral-soft: rgba(201, 169, 110, 0.14);
+  --shadow: 0 10px 28px rgba(0, 0, 0, 0.36);
+  --radius-sm: 10px;
+  --radius: 16px;
+  --radius-lg: 22px;
+  --font-sans: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: var(--font-sans);
+  --font-mono: ui-monospace, "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+  --chart-1: #38b585;
+  --chart-2: #c9a96e;
+  --chart-3: #e56b6f;
+  --chart-4: #5ca4d6;
+  --chart-5: #9a86d6;
+  --chart-6: #e69f5c;
+  --chart-7: #4cc2c4;
+  --chart-8: #8ca89c;
+  --meta-color: #0b0f0e;
+}
+
+/* 2. Yang — Terang hangat & hijau giok */
+[data-theme="yang"] {
+  --bg: #f4f0e6;
+  --bg-alt: #ece6d8;
+  --surface: #fcfaf4;
+  --surface-2: #f1ece0;
+  --surface-hover: #e8e1d2;
+  --border: #ddd5c3;
+  --border-strong: #c4b89f;
+  --text: #1c2420;
+  --text-muted: #5a665f;
+  --text-dim: #7f8a83;
+  --accent: #1d7d57;
+  --accent-strong: #156244;
+  --accent-soft: rgba(29, 125, 87, 0.11);
+  --accent-text: #ffffff;
+  --gold: #9d7530;
+  --gold-soft: rgba(157, 117, 48, 0.12);
+  --expense: #c24146;
+  --expense-soft: rgba(194, 65, 70, 0.11);
+  --income: #1d7d57;
+  --income-soft: rgba(29, 125, 87, 0.11);
+  --neutral: #9d7530;
+  --neutral-soft: rgba(157, 117, 48, 0.12);
+  --shadow: 0 8px 22px rgba(48, 42, 26, 0.08);
+  --chart-1: #1d7d57;
+  --chart-2: #9d7530;
+  --chart-3: #c24146;
+  --chart-4: #3672a1;
+  --chart-5: #7255a6;
+  --chart-6: #c46b2f;
+  --chart-7: #25878a;
+  --chart-8: #6a7d72;
+  --meta-color: #f4f0e6;
+}
+
+/* 3. Retro Pixel — 8-bit malam nostalgia */
+[data-theme="retro-pixel"] {
+  --bg: #1a1c2c;
+  --bg-alt: #1f2235;
+  --surface: #24283e;
+  --surface-2: #2f3552;
+  --surface-hover: #394063;
+  --border: #4a527a;
+  --border-strong: #ffcd75;
+  --text: #f4f4f4;
+  --text-muted: #b1bddb;
+  --text-dim: #7b86a8;
+  --accent: #38b764;
+  --accent-strong: #2b9450;
+  --accent-soft: rgba(56, 183, 100, 0.18);
+  --accent-text: #10141c;
+  --gold: #ffcd75;
+  --gold-soft: rgba(255, 205, 117, 0.16);
+  --expense: #ef7d57;
+  --expense-soft: rgba(239, 125, 87, 0.18);
+  --income: #38b764;
+  --income-soft: rgba(56, 183, 100, 0.18);
+  --neutral: #41a6f6;
+  --neutral-soft: rgba(65, 166, 246, 0.18);
+  --shadow: 4px 4px 0 rgba(0, 0, 0, 0.45);
+  --radius-sm: 2px;
+  --radius: 4px;
+  --radius-lg: 4px;
+  --font-display: ui-monospace, "Cascadia Code", Consolas, monospace;
+  --font-sans: ui-monospace, "Cascadia Code", Consolas, monospace;
+  --chart-1: #38b764;
+  --chart-2: #ffcd75;
+  --chart-3: #ef7d57;
+  --chart-4: #41a6f6;
+  --chart-5: #a7f070;
+  --chart-6: #ff6c8c;
+  --chart-7: #73eff7;
+  --chart-8: #94b0c2;
+  --meta-color: #1a1c2c;
+}
+
+/* 4. Xianxia — Paviliun 演道阁 (Giok Hitam & Emas Kuno) */
+[data-theme="xianxia"] {
+  --bg: #0c1412;
+  --bg-alt: #101b18;
+  --surface: #14221e;
+  --surface-2: #1c2e29;
+  --surface-hover: #243b35;
+  --border: #2f4d44;
+  --border-strong: #d4af64;
+  --text: #f3ede0;
+  --text-muted: #a9bfb7;
+  --text-dim: #738b83;
+  --accent: #4ecfa0;
+  --accent-strong: #37b186;
+  --accent-soft: rgba(78, 207, 160, 0.14);
+  --accent-text: #071410;
+  --gold: #d4af64;
+  --gold-soft: rgba(212, 175, 100, 0.16);
+  --expense: #df645e;
+  --expense-soft: rgba(223, 100, 94, 0.15);
+  --income: #4ecfa0;
+  --income-soft: rgba(78, 207, 160, 0.15);
+  --neutral: #d4af64;
+  --neutral-soft: rgba(212, 175, 100, 0.15);
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.42);
+  --font-display: Georgia, "Times New Roman", serif;
+  --chart-1: #4ecfa0;
+  --chart-2: #d4af64;
+  --chart-3: #df645e;
+  --chart-4: #6db3cf;
+  --chart-5: #b293db;
+  --chart-6: #e69d5c;
+  --chart-7: #60c9be;
+  --chart-8: #9eb3a9;
+  --meta-color: #0c1412;
+}
+
+/* 5. Anime — Langit Senja & Sakura */
+[data-theme="anime"] {
+  --bg: #fff5f8;
+  --bg-alt: #fdeaf0;
+  --surface: #ffffff;
+  --surface-2: #fff0f5;
+  --surface-hover: #fbe2eb;
+  --border: #f0ccd8;
+  --border-strong: #df9db5;
+  --text: #2a1d2d;
+  --text-muted: #6c526e;
+  --text-dim: #997d9b;
+  --accent: #e04f8a;
+  --accent-strong: #c23670;
+  --accent-soft: rgba(224, 79, 138, 0.12);
+  --accent-text: #ffffff;
+  --gold: #3c8ce7;
+  --gold-soft: rgba(60, 140, 231, 0.12);
+  --expense: #d94862;
+  --expense-soft: rgba(217, 72, 98, 0.12);
+  --income: #1fa87a;
+  --income-soft: rgba(31, 168, 122, 0.12);
+  --neutral: #6b63d9;
+  --neutral-soft: rgba(107, 99, 217, 0.12);
+  --shadow: 0 8px 24px rgba(194, 54, 112, 0.1);
+  --radius-sm: 12px;
+  --radius: 18px;
+  --radius-lg: 24px;
+  --chart-1: #e04f8a;
+  --chart-2: #3c8ce7;
+  --chart-3: #1fa87a;
+  --chart-4: #f2994a;
+  --chart-5: #8e63e0;
+  --chart-6: #ff7aa2;
+  --chart-7: #2bb3c0;
+  --chart-8: #a1889f;
+  --meta-color: #fff5f8;
+}
+
+/* 6. Cyberpunk — Neon Kota Malam */
+[data-theme="cyberpunk"] {
+  --bg: #0a0912;
+  --bg-alt: #100e1c;
+  --surface: #151226;
+  --surface-2: #1f1a38;
+  --surface-hover: #29224a;
+  --border: #332a5c;
+  --border-strong: #00f0ff;
+  --text: #f3f7ff;
+  --text-muted: #a69fd1;
+  --text-dim: #736b9e;
+  --accent: #00e5ff;
+  --accent-strong: #00bfd6;
+  --accent-soft: rgba(0, 229, 255, 0.15);
+  --accent-text: #060910;
+  --gold: #fcee0a;
+  --gold-soft: rgba(252, 238, 10, 0.14);
+  --expense: #ff2e88;
+  --expense-soft: rgba(255, 46, 136, 0.16);
+  --income: #00f5a0;
+  --income-soft: rgba(0, 245, 160, 0.15);
+  --neutral: #fcee0a;
+  --neutral-soft: rgba(252, 238, 10, 0.13);
+  --shadow: 0 8px 28px rgba(0, 229, 255, 0.12);
+  --radius-sm: 4px;
+  --radius: 8px;
+  --radius-lg: 12px;
+  --chart-1: #00e5ff;
+  --chart-2: #ff2e88;
+  --chart-3: #fcee0a;
+  --chart-4: #00f5a0;
+  --chart-5: #a855f7;
+  --chart-6: #ff7b00;
+  --chart-7: #38bdf8;
+  --chart-8: #94a3b8;
+  --meta-color: #0a0912;
+}
+
+/* 7. Matcha — Hijau Teh Tenang */
+[data-theme="matcha"] {
+  --bg: #eff4ea;
+  --bg-alt: #e4ecdc;
+  --surface: #fbfdf8;
+  --surface-2: #e7efe0;
+  --surface-hover: #dbe6d1;
+  --border: #ccd9c0;
+  --border-strong: #9ab388;
+  --text: #22301f;
+  --text-muted: #556a50;
+  --text-dim: #7b9076;
+  --accent: #4c8244;
+  --accent-strong: #3a6633;
+  --accent-soft: rgba(76, 130, 68, 0.12);
+  --accent-text: #ffffff;
+  --gold: #a67c3b;
+  --gold-soft: rgba(166, 124, 59, 0.12);
+  --expense: #bf4c46;
+  --expense-soft: rgba(191, 76, 70, 0.11);
+  --income: #4c8244;
+  --income-soft: rgba(76, 130, 68, 0.12);
+  --neutral: #a67c3b;
+  --neutral-soft: rgba(166, 124, 59, 0.12);
+  --shadow: 0 8px 20px rgba(46, 70, 40, 0.08);
+  --chart-1: #4c8244;
+  --chart-2: #8ab16b;
+  --chart-3: #bf4c46;
+  --chart-4: #a67c3b;
+  --chart-5: #4f8a8b;
+  --chart-6: #c77d4b;
+  --chart-7: #6d7f5e;
+  --chart-8: #9aa893;
+  --meta-color: #eff4ea;
+}
+
+/* 8. Wuxia — Tinta Bambu & Vermilion */
+[data-theme="wuxia"] {
+  --bg: #efe9dc;
+  --bg-alt: #e4dccb;
+  --surface: #f9f5ec;
+  --surface-2: #ece5d5;
+  --surface-hover: #e1d8c4;
+  --border: #cfc4ad;
+  --border-strong: #8f7e61;
+  --text: #221d17;
+  --text-muted: #5e5445;
+  --text-dim: #857967;
+  --accent: #a62b2b;
+  --accent-strong: #851f1f;
+  --accent-soft: rgba(166, 43, 43, 0.11);
+  --accent-text: #fff9f2;
+  --gold: #8c6a2d;
+  --gold-soft: rgba(140, 106, 45, 0.13);
+  --expense: #a62b2b;
+  --expense-soft: rgba(166, 43, 43, 0.11);
+  --income: #2c6e53;
+  --income-soft: rgba(44, 110, 83, 0.12);
+  --neutral: #8c6a2d;
+  --neutral-soft: rgba(140, 106, 45, 0.12);
+  --shadow: 0 8px 20px rgba(34, 29, 23, 0.1);
+  --font-display: Georgia, "Times New Roman", serif;
+  --chart-1: #a62b2b;
+  --chart-2: #2c6e53;
+  --chart-3: #8c6a2d;
+  --chart-4: #3d5a80;
+  --chart-5: #6b4e71;
+  --chart-6: #c46a2b;
+  --chart-7: #4c6655;
+  --chart-8: #807564;
+  --meta-color: #efe9dc;
+}
+
+/* 9. Arcane — Biru Hextech & Emas */
+[data-theme="arcane"] {
+  --bg: #0c1220;
+  --bg-alt: #11192c;
+  --surface: #162038;
+  --surface-2: #1d2a47;
+  --surface-hover: #253659;
+  --border: #2c3f66;
+  --border-strong: #c89b3c;
+  --text: #f0e6d2;
+  --text-muted: #9eb1cc;
+  --text-dim: #6c809e;
+  --accent: #0ac8b9;
+  --accent-strong: #069e92;
+  --accent-soft: rgba(10, 200, 185, 0.14);
+  --accent-text: #06141a;
+  --gold: #c89b3c;
+  --gold-soft: rgba(200, 155, 60, 0.16);
+  --expense: #e05a6d;
+  --expense-soft: rgba(224, 90, 109, 0.15);
+  --income: #0ac8b9;
+  --income-soft: rgba(10, 200, 185, 0.15);
+  --neutral: #c89b3c;
+  --neutral-soft: rgba(200, 155, 60, 0.15);
+  --shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
+  --font-display: Georgia, "Times New Roman", serif;
+  --chart-1: #0ac8b9;
+  --chart-2: #c89b3c;
+  --chart-3: #e05a6d;
+  --chart-4: #4d9de0;
+  --chart-5: #9c7ae6;
+  --chart-6: #e88e4f;
+  --chart-7: #5cc8d7;
+  --chart-8: #8093b0;
+  --meta-color: #0c1220;
+}
+
+/* 10. Lo-Fi — Kafe Malam Hangat */
+[data-theme="lofi"] {
+  --bg: #1e1923;
+  --bg-alt: #251f2c;
+  --surface: #2c2534;
+  --surface-2: #362d40;
+  --surface-hover: #42374e;
+  --border: #4a3f57;
+  --border-strong: #e3a787;
+  --text: #f3e9e4;
+  --text-muted: #baa8ba;
+  --text-dim: #8a788c;
+  --accent: #e3a787;
+  --accent-strong: #d4906e;
+  --accent-soft: rgba(227, 167, 135, 0.15);
+  --accent-text: #1c1519;
+  --gold: #e9c983;
+  --gold-soft: rgba(233, 201, 131, 0.14);
+  --expense: #df7586;
+  --expense-soft: rgba(223, 117, 134, 0.16);
+  --income: #88c9a1;
+  --income-soft: rgba(136, 201, 161, 0.15);
+  --neutral: #b19cd9;
+  --neutral-soft: rgba(177, 156, 217, 0.15);
+  --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+  --chart-1: #e3a787;
+  --chart-2: #88c9a1;
+  --chart-3: #df7586;
+  --chart-4: #b19cd9;
+  --chart-5: #e9c983;
+  --chart-6: #7bb4d4;
+  --chart-7: #d68eb4;
+  --chart-8: #9e8ea3;
+  --meta-color: #1e1923;
+}
+
+/* 11. Ocean — Laut Dalam */
+[data-theme="ocean"] {
+  --bg: #08151e;
+  --bg-alt: #0b1c28;
+  --surface: #0f2534;
+  --surface-2: #153145;
+  --surface-hover: #1c3e56;
+  --border: #234963;
+  --border-strong: #3db8d9;
+  --text: #e8f4fa;
+  --text-muted: #92b6cc;
+  --text-dim: #5d849c;
+  --accent: #3db8d9;
+  --accent-strong: #279fc0;
+  --accent-soft: rgba(61, 184, 217, 0.15);
+  --accent-text: #04131c;
+  --gold: #f0b86e;
+  --gold-soft: rgba(240, 184, 110, 0.15);
+  --expense: #eb6f75;
+  --expense-soft: rgba(235, 111, 117, 0.15);
+  --income: #3bd1a7;
+  --income-soft: rgba(59, 209, 167, 0.14);
+  --neutral: #f0b86e;
+  --neutral-soft: rgba(240, 184, 110, 0.15);
+  --shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
+  --chart-1: #3db8d9;
+  --chart-2: #3bd1a7;
+  --chart-3: #eb6f75;
+  --chart-4: #f0b86e;
+  --chart-5: #7d96f0;
+  --chart-6: #5ce1e6;
+  --chart-7: #c78fd9;
+  --chart-8: #789bb0;
+  --meta-color: #08151e;
+}
+
+/* 12. Matrix — Terminal Hijau Monokrom */
+[data-theme="matrix"] {
+  --bg: #040a05;
+  --bg-alt: #061108;
+  --surface: #08170b;
+  --surface-2: #0c2210;
+  --surface-hover: #123118;
+  --border: #174720;
+  --border-strong: #00ff66;
+  --text: #d6ffe0;
+  --text-muted: #6bcf84;
+  --text-dim: #3d8c52;
+  --accent: #00e65c;
+  --accent-strong: #00bd4c;
+  --accent-soft: rgba(0, 230, 92, 0.14);
+  --accent-text: #021206;
+  --gold: #aaff00;
+  --gold-soft: rgba(170, 255, 0, 0.12);
+  --expense: #ff5c5c;
+  --expense-soft: rgba(255, 92, 92, 0.14);
+  --income: #00e65c;
+  --income-soft: rgba(0, 230, 92, 0.14);
+  --neutral: #aaff00;
+  --neutral-soft: rgba(170, 255, 0, 0.12);
+  --shadow: 0 0 18px rgba(0, 230, 92, 0.12);
+  --radius-sm: 4px;
+  --radius: 6px;
+  --radius-lg: 8px;
+  --font-sans: ui-monospace, "Cascadia Code", Consolas, monospace;
+  --font-display: var(--font-sans);
+  --chart-1: #00e65c;
+  --chart-2: #aaff00;
+  --chart-3: #ff5c5c;
+  --chart-4: #00d1b2;
+  --chart-5: #66ff99;
+  --chart-6: #ffbf00;
+  --chart-7: #33b5e5;
+  --chart-8: #4f9462;
+  --meta-color: #040a05;
+}
+
+/* 13. Paper — Kertas Minimalis Buku Catatan */
+[data-theme="paper"] {
+  --bg: #f6f6f3;
+  --bg-alt: #eeeeea;
+  --surface: #ffffff;
+  --surface-2: #f2f2ee;
+  --surface-hover: #e8e8e2;
+  --border: #d8d8d0;
+  --border-strong: #2b2b28;
+  --text: #1a1a18;
+  --text-muted: #5a5a54;
+  --text-dim: #888880;
+  --accent: #222220;
+  --accent-strong: #000000;
+  --accent-soft: rgba(34, 34, 32, 0.08);
+  --accent-text: #ffffff;
+  --gold: #8c6d1f;
+  --gold-soft: rgba(140, 109, 31, 0.1);
+  --expense: #b33636;
+  --expense-soft: rgba(179, 54, 54, 0.09);
+  --income: #216e4e;
+  --income-soft: rgba(33, 110, 78, 0.09);
+  --neutral: #6b6b64;
+  --neutral-soft: rgba(107, 107, 100, 0.1);
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  --radius-sm: 6px;
+  --radius: 10px;
+  --radius-lg: 14px;
+  --font-display: Georgia, "Times New Roman", serif;
+  --chart-1: #222220;
+  --chart-2: #216e4e;
+  --chart-3: #b33636;
+  --chart-4: #8c6d1f;
+  --chart-5: #355c7d;
+  --chart-6: #6c5b7b;
+  --chart-7: #6b8e78;
+  --chart-8: #8d8d85;
+  --meta-color: #f6f6f3;
+}
+
+/* 14. Synthwave — Retrowave 80-an */
+[data-theme="synthwave"] {
+  --bg: #170c29;
+  --bg-alt: #1f1038;
+  --surface: #261442;
+  --surface-2: #321b54;
+  --surface-hover: #3f2269;
+  --border: #532c85;
+  --border-strong: #ff4fa3;
+  --text: #fff2fb;
+  --text-muted: #c8a6db;
+  --text-dim: #926eab;
+  --accent: #ff4fa3;
+  --accent-strong: #e33489;
+  --accent-soft: rgba(255, 79, 163, 0.16);
+  --accent-text: #ffffff;
+  --gold: #ffbe3b;
+  --gold-soft: rgba(255, 190, 59, 0.15);
+  --expense: #ff5470;
+  --expense-soft: rgba(255, 84, 112, 0.16);
+  --income: #36f1cd;
+  --income-soft: rgba(54, 241, 205, 0.15);
+  --neutral: #ffbe3b;
+  --neutral-soft: rgba(255, 190, 59, 0.15);
+  --shadow: 0 10px 28px rgba(255, 79, 163, 0.15);
+  --chart-1: #ff4fa3;
+  --chart-2: #36f1cd;
+  --chart-3: #ffbe3b;
+  --chart-4: #4cc9f0;
+  --chart-5: #b5179e;
+  --chart-6: #ff7b54;
+  --chart-7: #72efdd;
+  --chart-8: #a58bb5;
+  --meta-color: #170c29;
+}
+
+/* 15. Brutalist — Tegas, Kontras Tinggi, Neo-Brutalism */
+[data-theme="brutalist"] {
+  --bg: #fffdf5;
+  --bg-alt: #f4efd8;
+  --surface: #ffffff;
+  --surface-2: #fff6cc;
+  --surface-hover: #ffef9e;
+  --border: #111111;
+  --border-strong: #111111;
+  --text: #111111;
+  --text-muted: #3d3d3d;
+  --text-dim: #666666;
+  --accent: #ffe047;
+  --accent-strong: #f2cf1d;
+  --accent-soft: #fff2a6;
+  --accent-text: #111111;
+  --gold: #ff7a00;
+  --gold-soft: rgba(255, 122, 0, 0.15);
+  --expense: #d92638;
+  --expense-soft: rgba(217, 38, 56, 0.12);
+  --income: #008a52;
+  --income-soft: rgba(0, 138, 82, 0.13);
+  --neutral: #1a56db;
+  --neutral-soft: rgba(26, 86, 219, 0.12);
+  --shadow: 4px 4px 0 #111111;
+  --radius-sm: 2px;
+  --radius: 4px;
+  --radius-lg: 6px;
+  --chart-1: #111111;
+  --chart-2: #008a52;
+  --chart-3: #d92638;
+  --chart-4: #1a56db;
+  --chart-5: #ff7a00;
+  --chart-6: #9333ea;
+  --chart-7: #0d9488;
+  --chart-8: #6b7280;
+  --meta-color: #fffdf5;
+}
+
+/* 16. Nordic — Minimalis Es & Batu */
+[data-theme="nordic"] {
+  --bg: #eceff4;
+  --bg-alt: #e5e9f0;
+  --surface: #f8f9fb;
+  --surface-2: #e5e9f0;
+  --surface-hover: #d8dee9;
+  --border: #cbd3e0;
+  --border-strong: #5e81ac;
+  --text: #2e3440;
+  --text-muted: #4c566a;
+  --text-dim: #758096;
+  --accent: #5e81ac;
+  --accent-strong: #4c6d96;
+  --accent-soft: rgba(94, 129, 172, 0.14);
+  --accent-text: #ffffff;
+  --gold: #d08770;
+  --gold-soft: rgba(208, 135, 112, 0.15);
+  --expense: #bf616a;
+  --expense-soft: rgba(191, 97, 106, 0.14);
+  --income: #5a9462;
+  --income-soft: rgba(90, 148, 98, 0.14);
+  --neutral: #b48ead;
+  --neutral-soft: rgba(180, 142, 173, 0.16);
+  --shadow: 0 6px 20px rgba(46, 52, 64, 0.08);
+  --chart-1: #5e81ac;
+  --chart-2: #5a9462;
+  --chart-3: #bf616a;
+  --chart-4: #d08770;
+  --chart-5: #b48ead;
+  --chart-6: #88c0d0;
+  --chart-7: #ebcb8b;
+  --chart-8: #7c879c;
+  --meta-color: #eceff4;
+}
+
+/* Nuansa border tegas khusus tema brutalist & retro-pixel */
+[data-theme="brutalist"] .card,
+[data-theme="brutalist"] .btn,
+[data-theme="brutalist"] .chip,
+[data-theme="brutalist"] .bottom-nav,
+[data-theme="brutalist"] .modal-sheet {
+  border-width: 2px;
+}
+
+[data-theme="brutalist"] .card,
+[data-theme="brutalist"] .btn-primary,
+[data-theme="retro-pixel"] .card {
+  box-shadow: var(--shadow);
+}

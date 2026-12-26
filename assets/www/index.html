@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="yin">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0f0e" />
+  <meta name="description" content="VirLog v1.4 — Pencatat keuangan pribadi 100% lokal, offline, tanpa server dan tanpa izin internet." />
+  <title>VirLog v1.4 — Catatan Keuangan Lokal</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/virlog-emblem.svg" />
+  <link rel="stylesheet" href="css/theme.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Header Atas -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <img class="brand-logo" src="assets/icons/virlog-emblem.svg" alt="VirLog" />
+          <div>
+            <div class="brand-title">VirLog <span class="brand-ver">v1.4</span></div>
+            <div class="brand-sub">Catatan keuangan pribadi</div>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <span class="pill-offline" title="100% berjalan offline di perangkat">
+            <span class="pill-dot"></span>
+            <span class="pill-text">100% Lokal</span>
+          </span>
+          <button type="button" class="btn btn-primary btn-sm" id="btn-top-add" aria-label="Tambah transaksi manual">
+            <span data-icon="plus"></span>
+            <span>Catat</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Konten Utama (5 Tab) -->
+    <main class="main-content">
+      <!-- ==================== TAB 1: BERANDA ==================== -->
+      <section class="tab-panel active" id="tab-beranda" role="tabpanel" aria-label="Beranda">
+        <div class="home-grid">
+          <div>
+            <!-- Kartu Ringkasan Saldo -->
+            <div class="card hero-card">
+              <div class="hero-top">
+                <div>
+                  <div class="hero-label" id="hero-greeting">Saldo Bersih</div>
+                  <div class="hero-balance tabular-nums" id="hero-balance">Rp0</div>
+                </div>
+                <button type="button" class="btn btn-sm" id="btn-toggle-balance">Sembunyikan</button>
+              </div>
+
+              <div class="hero-stats">
+                <div class="stat-mini">
+                  <div class="stat-mini-label text-income">
+                    <span data-icon="arrowDownLeft" style="width:14px;height:14px;display:inline-flex;"></span>
+                    Masuk Bulan Ini
+                  </div>
+                  <div class="stat-mini-value tabular-nums text-income" id="stat-month-income">Rp0</div>
+                </div>
+                <div class="stat-mini">
+                  <div class="stat-mini-label text-expense">
+                    <span data-icon="arrowUpRight" style="width:14px;height:14px;display:inline-flex;"></span>
+                    Keluar Bulan Ini
+                  </div>
+                  <div class="stat-mini-value tabular-nums text-expense" id="stat-month-expense">Rp0</div>
+                </div>
+                <div class="stat-mini">
+                  <div class="stat-mini-label text-gold">
+                    <span data-icon="wallet" style="width:14px;height:14px;display:inline-flex;"></span>
+                    Keluar Hari Ini
+                  </div>
+                  <div class="stat-mini-value tabular-nums" id="stat-today-expense">Rp0</div>
+                </div>
+              </div>
+
+              <div class="budget-bar-wrap hidden" id="budget-bar-wrap">
+                <div class="budget-bar-head">
+                  <span id="budget-label">Target pengeluaran</span>
+                  <strong class="tabular-nums" id="budget-pct">0%</strong>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" id="budget-fill" style="width:0%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Input Cepat Gaya Chat -->
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title"><span data-icon="send"></span>Input Cepat Gaya Chat</h2>
+                <button type="button" class="btn btn-sm" id="btn-open-manual">Form Manual</button>
+              </div>
+              <div class="chat-box">
+                <div class="chat-input-row">
+                  <textarea
+                    id="chat-input"
+                    class="chat-textarea"
+                    rows="1"
+                    placeholder="Contoh: mie ayam 18rb, +uang saku 500rb, nabung 100k..."
+                    aria-label="Ketik transaksi"
+                  ></textarea>
+                  <button type="button" class="btn btn-primary btn-send" id="btn-chat-send">
+                    <span data-icon="send"></span>
+                    <span>Catat</span>
+                  </button>
+                </div>
+                <div class="chat-preview hidden" id="chat-preview"></div>
+                <div class="quick-examples" id="quick-examples"></div>
+                <p class="text-xs text-dim">
+                  Tips: pakai <strong>+</strong> untuk pemasukan, <strong>~</strong> untuk netral/mutasi, atau ketik beberapa baris (Shift+Enter) sekaligus.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kolom Kanan (Desktop) / Bawah (Mobile): Transaksi Terbaru -->
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title"><span data-icon="history"></span>Transaksi Terbaru</h2>
+              <button type="button" class="btn btn-sm" id="btn-see-all-history">Lihat Semua</button>
+            </div>
+            <div id="home-recent-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: RIWAYAT ==================== -->
+      <section class="tab-panel" id="tab-riwayat" role="tabpanel" aria-label="Riwayat">
+        <div class="card">
+          <div class="month-nav">
+            <button type="button" class="btn btn-icon" id="history-month-prev" aria-label="Bulan sebelumnya"><span data-icon="chevronLeft"></span></button>
+            <div style="text-align:center;">
+              <div class="month-label" id="history-month-label">-</div>
+              <div class="text-xs text-muted" id="history-count">0 transaksi</div>
+            </div>
+            <button type="button" class="btn btn-icon" id="history-month-next" aria-label="Bulan berikutnya"><span data-icon="chevronRight"></span></button>
+          </div>
+          <div class="stat-summary-row mt-2">
+            <div class="kpi-box">
+              <div class="kpi-label">Pemasukan</div>
+              <div class="kpi-value text-income tabular-nums" id="history-income">Rp0</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label">Pengeluaran</div>
+              <div class="kpi-value text-expense tabular-nums" id="history-expense">Rp0</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label">Selisih Net</div>
+              <div class="kpi-value tabular-nums" id="history-net">Rp0</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="filter-bar">
+            <div class="filter-controls">
+              <input type="search" id="filter-search" class="input search-input" placeholder="Cari catatan, kategori, nominal..." aria-label="Cari transaksi" />
+              <select id="filter-type" class="select" aria-label="Filter tipe">
+                <option value="all">Semua Tipe</option>
+                <option value="expense">Pengeluaran</option>
+                <option value="income">Pemasukan</option>
+                <option value="neutral">Netral</option>
+              </select>
+              <select id="filter-category" class="select" aria-label="Filter kategori">
+                <option value="all">Semua Kategori</option>
+              </select>
+            </div>
+          </div>
+          <div class="mt-2" id="history-list"></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: REKAP & DIAGRAM ==================== -->
+      <section class="tab-panel" id="tab-rekap" role="tabpanel" aria-label="Rekap dan Diagram">
+        <div class="card">
+          <div class="month-nav">
+            <button type="button" class="btn btn-icon" id="rekap-month-prev" aria-label="Bulan sebelumnya"><span data-icon="chevronLeft"></span></button>
+            <div class="month-label" id="rekap-month-label">-</div>
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="btn btn-sm" id="btn-share-recap"><span data-icon="share"></span><span>Bagikan</span></button>
+              <button type="button" class="btn btn-icon" id="rekap-month-next" aria-label="Bulan berikutnya"><span data-icon="chevronRight"></span></button>
+            </div>
+          </div>
+          <div class="stat-summary-row mt-2">
+            <div class="kpi-box">
+              <div class="kpi-label">Pemasukan</div>
+              <div class="kpi-value text-income tabular-nums" id="rekap-income">Rp0</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label">Pengeluaran</div>
+              <div class="kpi-value text-expense tabular-nums" id="rekap-expense">Rp0</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label">Netral / Mutasi</div>
+              <div class="kpi-value text-neutral tabular-nums" id="rekap-neutral">Rp0</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Diagram Bulat SVG Interaktif -->
+        <div class="card">
+          <div class="card-header" style="flex-wrap:wrap;">
+            <h2 class="card-title"><span data-icon="chart"></span>Komposisi per Kategori</h2>
+            <div class="segmented" role="group" aria-label="Pilih tipe diagram">
+              <button type="button" class="active" data-chart-type="expense">Keluar</button>
+              <button type="button" data-chart-type="income">Masuk</button>
+              <button type="button" data-chart-type="neutral">Netral</button>
+            </div>
+          </div>
+          <div class="chart-layout">
+            <div class="donut-wrap" id="donut-chart-wrap"></div>
+            <div class="legend-list" id="donut-legend-list"></div>
+          </div>
+          <p class="text-xs text-dim mt-2" id="donut-hint"></p>
+        </div>
+
+        <!-- Grafik Batang SVG Adaptif -->
+        <div class="card">
+          <div class="card-header" style="flex-wrap:wrap;">
+            <h2 class="card-title"><span data-icon="trendingUp"></span>Arus Kas (Masuk vs Keluar)</h2>
+            <div class="segmented" role="group" aria-label="Pilih rentang grafik batang">
+              <button type="button" class="active" data-bar-mode="monthly6">6 Bulan</button>
+              <button type="button" data-bar-mode="daily">Harian</button>
+            </div>
+          </div>
+          <div class="bar-chart-wrap" id="bar-chart-wrap"></div>
+          <div class="chart-tooltip" id="bar-tooltip">Ketuk batang grafik untuk melihat nominal Pemasukan &amp; Pengeluaran.</div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 4: SETELAN ==================== -->
+      <section class="tab-panel" id="tab-setelan" role="tabpanel" aria-label="Setelan">
+        <!-- 16 Pilihan Tema -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title"><span data-icon="palette"></span>16 Tema Tampilan</h2>
+            <span class="badge badge-accent">Tersimpan Otomatis</span>
+          </div>
+          <div class="theme-grid" id="theme-grid"></div>
+        </div>
+
+        <!-- Preferensi Cepat -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title"><span data-icon="settings"></span>Preferensi Input</h2>
+          </div>
+          <label style="display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;">
+            <div>
+              <div class="fw-600 text-sm">Pratinjau otomatis parser chat</div>
+              <div class="text-xs text-muted">Menampilkan hasil deteksi nominal, tipe, dan kategori saat mengetik.</div>
+            </div>
+            <input type="checkbox" id="toggle-parser-preview" checked style="width:18px;height:18px;accent-color:var(--accent);" />
+          </label>
+        </div>
+
+        <!-- Backup, Restore & Ekspor -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title"><span data-icon="shield"></span>Backup, Restore &amp; Ekspor</h2>
+          </div>
+          <p class="text-xs text-muted mb-2" id="storage-summary">Seluruh data tersimpan 100% lokal di perangkat.</p>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" id="btn-export-json"><span data-icon="download"></span>Backup JSON</button>
+            <button type="button" class="btn" id="btn-import-json"><span data-icon="upload"></span>Restore JSON</button>
+            <button type="button" class="btn" id="btn-export-csv"><span data-icon="download"></span>Ekspor CSV</button>
+            <input type="file" id="input-import-file" accept=".json,application/json" class="hidden" />
+          </div>
+          <div class="divider"></div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-sm" id="btn-settings-demo"><span data-icon="sparkles"></span>Muat Data Contoh</button>
+            <button type="button" class="btn btn-danger btn-sm" id="btn-reset-all"><span data-icon="trash"></span>Kosongkan Semua Data</button>
+          </div>
+        </div>
+
+        <!-- Kelola Kategori (37 Bawaan + Kustom) -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title"><span data-icon="tag"></span>Kategori Transaksi</h2>
+            <span class="badge badge-accent" id="cat-count-badge">37 bawaan + 0 kustom</span>
+          </div>
+
+          <form id="form-custom-category" class="mb-2">
+            <div class="grid-2">
+              <div class="field">
+                <label for="custom-cat-name">Nama kategori baru</label>
+                <input type="text" id="custom-cat-name" class="input" placeholder="Misal: Kucing / Kopi Pagi" maxlength="32" required />
+              </div>
+              <div class="field">
+                <label for="custom-cat-type">Kelompok</label>
+                <select id="custom-cat-type" class="select">
+                  <option value="expense">Pengeluaran</option>
+                  <option value="income">Pemasukan</option>
+                  <option value="neutral">Netral / Mutasi</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="custom-cat-keywords">Kata kunci parser (opsional, pisah koma)</label>
+              <input type="text" id="custom-cat-keywords" class="input" placeholder="Misal: whiskas, pasir kucing" />
+            </div>
+            <div class="field">
+              <label>Pilih Ikon SVG</label>
+              <div class="icon-picker-grid" id="custom-icon-picker"></div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-sm"><span data-icon="plus"></span>Tambah Kategori Kustom</button>
+          </form>
+
+          <div class="divider"></div>
+          <div class="cat-grid" id="category-manager-list"></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 5: PROFIL ==================== -->
+      <section class="tab-panel" id="tab-profil" role="tabpanel" aria-label="Profil">
+        <div class="card">
+          <div class="profile-hero">
+            <div class="avatar-circle" id="profile-avatar-preview"></div>
+            <div style="min-width:0;">
+              <h2 id="profile-display-name" style="font-size:1.2rem;">Pengguna VirLog</h2>
+              <p class="text-sm text-muted mt-1" id="profile-display-motto">Tenang mencatat, seimbang melangkah.</p>
+              <span class="badge badge-accent mt-1">Profil Lokal • Tanpa Akun Cloud</span>
+            </div>
+          </div>
+
+          <div class="stat-summary-row">
+            <div class="kpi-box">
+              <div class="kpi-label">Total Catatan</div>
+              <div class="kpi-value tabular-nums" id="profile-stat-tx">0</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label">Total Kategori</div>
+              <div class="kpi-value tabular-nums" id="profile-stat-cats">37</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label">Saldo Bersih</div>
+              <div class="kpi-value tabular-nums" id="profile-stat-net">Rp0</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title"><span data-icon="user"></span>Kustomisasi Profil &amp; Target</h2>
+          </div>
+          <form id="form-profile">
+            <div class="field">
+              <label for="profile-name-input">Nama Panggilan</label>
+              <input type="text" id="profile-name-input" class="input" maxlength="40" required />
+            </div>
+            <div class="field">
+              <label for="profile-motto-input">Motto Keuangan Pribadi</label>
+              <input type="text" id="profile-motto-input" class="input" maxlength="90" placeholder="Contoh: Tenang mencatat, seimbang melangkah." />
+            </div>
+            <div class="field">
+              <label for="profile-target-input">Target Batas Pengeluaran Bulanan (Rp)</label>
+              <input type="number" id="profile-target-input" class="input tabular-nums" min="0" step="10000" placeholder="Contoh: 1500000" />
+              <span class="text-xs text-muted" id="profile-target-info"></span>
+            </div>
+            <button type="submit" class="btn btn-primary"><span data-icon="check"></span>Simpan Profil</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title"><span data-icon="sparkles"></span>Pilih Avatar Lokal</h2>
+          </div>
+          <div class="avatar-grid" id="avatar-grid"></div>
+        </div>
+
+        <div class="notice-box">
+          <strong>Privasi 100% Lokal:</strong> VirLog tidak memiliki server, analitik, pelacak, maupun izin internet. Semua transaksi, tema, kategori, dan profil hanya disimpan di <code>localStorage</code> perangkatmu (kunci utama <code>virlog_tx_v2</code>). Lakukan <strong>Backup JSON</strong> berkala sebelum menghapus cache browser atau memasang ulang aplikasi.
+        </div>
+      </section>
+    </main>
+
+    <!-- Navigasi Bawah (5 Menu Mobile-First) -->
+    <nav class="bottom-nav" role="tablist" aria-label="Navigasi utama VirLog">
+      <div class="bottom-nav-inner">
+        <button type="button" class="nav-btn active" data-tab="beranda" role="tab" aria-selected="true">
+          <span data-icon="home"></span>
+          <span>Beranda</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="riwayat" role="tab" aria-selected="false">
+          <span data-icon="history"></span>
+          <span>Riwayat</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="rekap" role="tab" aria-selected="false">
+          <span data-icon="chart"></span>
+          <span>Rekap</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="setelan" role="tab" aria-selected="false">
+          <span data-icon="settings"></span>
+          <span>Setelan</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="profil" role="tab" aria-selected="false">
+          <span data-icon="user"></span>
+          <span>Profil</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Modal Tambah / Edit Transaksi -->
+  <div class="modal-backdrop hidden" id="modal-tx" role="dialog" aria-modal="true" aria-labelledby="modal-tx-title">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modal-tx-title">Catat Manual</h3>
+        <button type="button" class="btn-icon" id="btn-tx-close" aria-label="Tutup"><span data-icon="close"></span></button>
+      </div>
+      <form id="form-tx-modal">
+        <div class="grid-2">
+          <div class="field">
+            <label for="tx-type">Tipe</label>
+            <select id="tx-type" class="select">
+              <option value="expense">Pengeluaran</option>
+              <option value="income">Pemasukan</option>
+              <option value="neutral">Netral / Mutasi</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="tx-date">Tanggal</label>
+            <input type="date" id="tx-date" class="input" required />
+          </div>
+        </div>
+        <div class="field">
+          <label for="tx-amount">Nominal (Rp)</label>
+          <input type="number" id="tx-amount" class="input tabular-nums" min="1" step="1" placeholder="Contoh: 18000" required />
+        </div>
+        <div class="field">
+          <label for="tx-category">Kategori</label>
+          <select id="tx-category" class="select"></select>
+        </div>
+        <div class="field">
+          <label for="tx-note">Catatan</label>
+          <input type="text" id="tx-note" class="input" maxlength="140" placeholder="Keterangan singkat transaksi" />
+        </div>
+        <div class="btn-row" style="justify-content:space-between;margin-top:14px;">
+          <button type="button" class="btn btn-danger hidden" id="btn-tx-delete"><span data-icon="trash"></span>Hapus</button>
+          <button type="submit" class="btn btn-primary" style="margin-left:auto;"><span data-icon="check"></span>Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Restore JSON -->
+  <div class="modal-backdrop hidden" id="modal-import" role="dialog" aria-modal="true" aria-labelledby="modal-import-title">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modal-import-title">Pulihkan Backup JSON</h3>
+        <button type="button" class="btn-icon" id="btn-import-close" aria-label="Tutup"><span data-icon="close"></span></button>
+      </div>
+      <p class="text-sm text-muted mb-2" id="import-modal-info"></p>
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" id="btn-import-merge">Gabungkan (Merge)</button>
+        <button type="button" class="btn btn-danger" id="btn-import-replace">Timpa Semua (Replace)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Bagikan Rekap -->
+  <div class="modal-backdrop hidden" id="modal-recap" role="dialog" aria-modal="true" aria-labelledby="modal-recap-title">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modal-recap-title">Bagikan Rekap Teks</h3>
+        <button type="button" class="btn-icon" id="btn-recap-close" aria-label="Tutup"><span data-icon="close"></span></button>
+      </div>
+      <pre class="recap-pre" id="recap-preview-text"></pre>
+      <div class="btn-row mt-2">
+        <button type="button" class="btn btn-primary" id="btn-recap-copy"><span data-icon="copy"></span>Salin Teks</button>
+        <button type="button" class="btn" id="btn-recap-native-share"><span data-icon="share"></span>Kirim via Menu Bagikan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <!-- Classic script tags (kompatibel 100% file:///android_asset/www/ tanpa CORS ES module) -->
+  <script src="js/config.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/parser.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
